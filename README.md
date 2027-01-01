@@ -9,23 +9,24 @@ u-substitution and StandardScaler are both change-of-variables transformations, 
 
 $$u = \frac{x - \mu}{\sigma}$$
 
-* Integration Techniques (Integration By Parts) & Smoothing Kernels
+* Summation by Parts & Exponential Moving Average
 
-In calculus, and machine learning, this technique is the mathematical engine behind randomized smoothing, and Gaussian filtering. 
-When you convolve a jagged signal or loss curve f(x) with a smooth kernel , IBP allows you to compute the smoothed gradient without ever differentiating the noisy data directly.
+Summation by parts is the discrete version of integration by parts. I use it to rewrite an EMA, whose weights form a geometric series, and apply it to smooth a noisy mini-batch MSE curve.
 
-$$\int u\,dv = uv - \int v\,du$$
+$$\text{EMA}_t = L_t - \sum_{\tau=1}^{t} (1-\alpha)^{t-\tau+1}\,(L_\tau - L_{\tau-1})$$
 
 * Improper Integrals & Cross Entropy:
 
-Continuous cross-entropy is defined as an improper integral whenever the underlying probability distributions have unbounded domains where predicted probabilities approach zero.
+For a continuous variable with unbounded range, cross-entropy is an improper integral. 
+On a real dataset we approximate it with an average.
 While machine learning libraries compute discrete empirical averages over finite datasets, the theoretical expectation behind cross-entropy relies directly on improper integration.
 
 $$H(p, q) = \mathbb{E}_{p}[-\log q(X)] = -\int_{-\infty}^{\infty} p(x) \log q(x)\,dx$$
 
   
-* Taylo Series & XGBoost:
+* Taylor Series & XGBoost:
 
-Taylor series and XGBoost intersect primarily at additive second-order loss approximation, which turns arbitrary twice-differentiable loss functions into closed-form quadratic leaf-weight updates, split-gain scoring, pruning rules, and fast training mechanics.
+XGBoost uses a second-order Taylor approximation of the loss to compute leaf weights and split gains. I rebuild this by hand and compare it with the library.
+
 
 $$f(x) = \sum_{n=0}^{\infty} \frac{1}{n!} \left.\left(\frac{d^n}{dx^n} f(x)\right)\right\vert{}_{x=a} (x - a)^n$$
