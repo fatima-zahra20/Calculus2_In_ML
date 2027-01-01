@@ -24,5 +24,8 @@ While machine learning libraries compute discrete empirical averages over finite
 $$H(p, q) = \mathbb{E}_{p}[-\log q(X)] = -\int_{-\infty}^{\infty} p(x) \log q(x)\,dx$$
 
   
-* Sequences & Series (especially Taylor & Geometric Series):
-    The single most important part of Calc 2 for ML to understand second-order approximations (like in XGBoost) and discounted rewards in Reinforcement Learning.
+* Taylo Series & XGBoost:
+
+Taylor series and XGBoost intersect primarily at additive second-order loss approximation, which turns arbitrary twice-differentiable loss functions into closed-form quadratic leaf-weight updates, split-gain scoring, pruning rules, and fast training mechanics.
+
+$$f(x) = \sum_{n=0}^{\infty} \frac{1}{n!} \left.\left(\frac{d^n}{dx^n} f(x)\right)\right\vert{}_{x=a} (x - a)^n$$
